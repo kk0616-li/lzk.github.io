@@ -4,13 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
-    <title>我的个人网站</title>
+    <title>李子康的使用说明书</title>
 </head>
 <body>
     <!-- 导航栏 -->
     <nav class="navbar">
         <div class="container">
-            <h1 class="logo">我的个人网站</h1>
+            <h1 class="logo">李子康的使用说明书</h1>
             <ul class="nav-links">
                 <li><a href="#home">首页</a></li>
                 <li><a href="#about">关于我</a></li>
@@ -23,8 +23,8 @@
     <!-- 首页横幅 -->
     <section id="home" class="hero">
         <div class="container">
-            <h2>你好，我是小李</h2>
-            <p>一名热爱编程的新手开发者</p>
+            <h2>你好，我是李子康</h2>
+            <p>欢迎来到李子康的使用说明书！</p>
             <a href="#about" class="btn">了解更多</a>
         </div>
     </section>
@@ -61,7 +61,7 @@
     <section id="contact" class="contact">
         <div class="container">
             <h2>联系我</h2>
-            <p>邮箱：example@163.com</p>
+            <p>邮箱：lzk0616@163.com</p>
             <p>GitHub：https://github.com/kk0616-li</p>
         </div>
     </section>
@@ -69,8 +69,50 @@
     <!-- 页脚 -->
     <footer>
         <div class="container">
-            <p>&copy; 2026 小李 - 个人网站</p>
+            <p>&copy; 李子康 - 个人网站</p>
         </div>
     </footer>
+<script>
+    const text = "你好，我是李子康 ！";
+    let index = 0;
+    const typingElement = document.querySelector('.hero h2');
+    function typeWriter() {
+        if (index < text.length) {
+            typingElement.innerHTML += text.charAt(index);
+            index++;
+            setTimeout(typeWriter, 150);
+        }
+    }
+    // 页面DOM加载完成后执行
+    document.addEventListener('DOMContentLoaded', typeWriter);
+</script>
+
+<!-- 鼠标跟随特效 -->
+<script>
+    // 先添加鼠标跟随的样式（也可以加在style.css里，这里更方便）
+    const style = document.createElement('style');
+    style.textContent = `
+        .cursor-dot {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            background: #3498db;
+            border-radius: 50%;
+            z-index: 9999;
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+        }
+    `;
+    document.head.appendChild(style);
+
+    // 鼠标跟随逻辑
+    const dot = document.createElement('div');
+    dot.className = 'cursor-dot';
+    document.body.appendChild(dot);
+    document.addEventListener('mousemove', (e) => {
+        dot.style.left = e.pageX + 'px';
+        dot.style.top = e.pageY + 'px';
+    });
+</script>
 </body>
 </html>
